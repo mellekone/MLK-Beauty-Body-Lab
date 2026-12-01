@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#141218"/>
+<title>MLK Beauty &amp; Body Lab · V3.0 Morph-Engine</title>
+<style>
+:root{color-scheme:dark;--bg:#141218;--panel:#231e29;--line:#4a4052;--muted:#bcb0c4;--pink:#ff1493;--yellow:#ffff33;--ok:#80e7b9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#faf6fc}button,input{font:inherit}button{touch-action:manipulation}.top{min-height:60px;padding:13px max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#19151e}.brand{font-weight:850;font-size:17px}.brand small{font-weight:550;display:block;font-size:11px;color:var(--muted);margin-top:3px}.chip{font-size:11px;border:1px solid #986180;color:#ffb6e0;border-radius:20px;padding:6px 9px;white-space:nowrap}main{max-width:1450px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,.82fr);align-items:start;gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.viewer{position:sticky;top:10px;height:calc(100dvh - 82px);min-height:490px;display:flex;flex-direction:column}.vhead{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.vhead b{font-size:14px}.small{font-size:12px;color:var(--muted)}.stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:7px;background:radial-gradient(ellipse at center,#35283b 0%,#18151d 74%)}.frame{position:relative;max-width:100%;max-height:100%;line-height:0;touch-action:none}.frame canvas{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 190px);display:block}.frame #guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.frame.calibrating #guide{pointer-events:auto;cursor:crosshair;touch-action:none}.empty{max-width:310px;text-align:center;padding:35px 20px;line-height:1.55;color:var(--muted)}.empty b{display:block;color:white;font-size:18px;margin:9px 0}.empty span{font-size:48px}.footbar{padding:10px 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.buttons{display:flex;gap:7px;flex-wrap:wrap}.zoomtools{display:flex;align-items:center;gap:4px}.zoomtools .btn{min-width:34px}.zoomlabel{font-size:11px;color:var(--muted);min-width:37px;text-align:center}.btn{border-radius:10px;padding:10px 13px;border:1px solid #796a80;background:#3a323f;color:#faf6fc;font-weight:720;min-height:42px}.btn:disabled{opacity:.42}.btn.pink{background:var(--pink);border-color:var(--pink);color:#250b1c}.btn.active{border-color:var(--pink);background:#5b2a49}.btn.smallbtn{font-size:12px;padding:8px 10px;min-height:35px}.right{display:flex;flex-direction:column;gap:12px}.group{padding:15px}.group h2{margin:0 0 8px;font-size:16px}.group p{font-size:13px;line-height:1.5;color:var(--muted);margin:7px 0}.tag{display:block;color:var(--yellow);font-weight:700;font-size:12px;letter-spacing:.3px;margin:0 0 8px}.upload{position:relative;display:flex;align-items:center;justify-content:center;min-height:57px;background:#49283f;border:1px dashed #c67d9f;border-radius:11px;font-weight:750;text-align:center;overflow:hidden}.upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.status{border-radius:11px;border:1px solid #6f5b75;background:#1a1720;padding:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.status strong{display:block;font-size:13px;margin-bottom:3px;color:#fff}.status.ok{border-color:#3a8b68}.status.warn{border-color:#ba7493}.steps{display:grid;gap:7px;margin:12px 0}.step{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}.step .number{width:24px;height:24px;display:grid;place-items:center;border:1px solid #83718c;border-radius:50%;font-weight:800;flex-shrink:0}.step.done .number{background:#397c63;border-color:#397c63;color:white}.step.now{color:white;font-weight:700}.step.now .number{background:var(--pink);border-color:var(--pink);color:#21121e}.toolsrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.formlabel{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:750;margin:8px 0 3px}.formlabel output{color:var(--yellow);font-variant-numeric:tabular-nums}input[type=range]{width:100%;height:40px;accent-color:var(--pink);touch-action:pan-x}.rangeends{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.note{border-left:3px solid var(--pink);padding:0 10px;color:#e3c2d5;font-size:12px;line-height:1.5}.help{font-size:11px;line-height:1.55;color:var(--muted);padding:0px 4px 10px}.quick{display:none}.hidden{display:none!important}.visually{display:none}body.zoomed{overflow:hidden}body.zoomed .stage{position:fixed;inset:0 0 90px;background:#121015;z-index:20;padding:5px}body.zoomed .frame canvas{max-height:calc(100dvh - 115px)}body.zoomed .quick{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:21;gap:8px;background:#221b26;padding:9px 12px calc(11px + env(safe-area-inset-bottom));align-items:center;flex-wrap:wrap}body.zoomed .quick input{flex:1;min-width:80px}body.zoomed .quick .btn{min-height:38px;padding:8px 9px}body.zoomed .viewer{position:static}body.zoomed .frame{max-height:100%;}body.zoomed .frame canvas{max-height:calc(100dvh - 105px)}.footer{margin:0 auto 15px;max-width:1450px;padding:0 16px;color:#a89aac;font-size:11px;line-height:1.55}
+@media(max-width:720px){main{grid-template-columns:1fr;padding:7px;gap:8px}.top{min-height:54px;padding:9px 12px}.viewer{position:relative;top:auto;height:auto;min-height:0}.stage{height:68dvh;min-height:340px;max-height:720px;flex:none}.frame canvas{max-height:calc(68dvh - 18px)}.group{padding:13px}.right{gap:8px}.vhead,.footbar{padding:8px 10px}.buttons .btn{padding:8px 10px;font-size:12px;min-height:38px}.brand{font-size:15px}body.zoomed .stage{height:auto;max-height:none;min-height:0}body.zoomed .frame canvas{max-height:calc(100dvh - 112px)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">MLK Beauty &amp; Body Lab <small>V3.0 · Lokaler Gitternetz-Morpher</small></div><div class="chip">OHNE CLOUD-KI</div></header>
+<main>
+ <section class="panel viewer">
+  <div class="vhead"><b>Bildansicht</b><span id="imageMeta" class="small">Noch kein Foto</span></div>
+  <div class="stage" id="stage">
+   <div id="empty" class="empty"><span>🧬</span><b>Eine neue Verformungsengine</b>Hier testen wir zuerst die Bildqualität, ohne automatische Erkennung dazwischen.</div>
+   <div id="frame" class="frame hidden"><canvas id="photo"></canvas><canvas id="guide"></canvas></div>
+  </div>
+  <div class="footbar"><span class="small" id="viewMsg">Foto laden, anschließend vier Punkte setzen.</span><div class="buttons"><div class="zoomtools"><button class="btn smallbtn" id="zoomOut" disabled>−</button><span class="zoomlabel" id="zoomPercent">100%</span><button class="btn smallbtn" id="zoomIn" disabled>＋</button></div><button id="compareBtn" class="btn smallbtn" disabled>Original halten</button><button id="zoomBtn" class="btn smallbtn" disabled>⤢ Großansicht</button></div></div>
+ </section>
+ <section class="right">
+  <div class="panel group">
+   <span class="tag">01 · FOTO</span>
+   <label class="upload">＋ Foto aus Fotos / Dateien laden<input type="file" id="file" accept="image/*"/></label>
+   <p>Das Foto wird ausschließlich auf deinem Gerät verarbeitet. Kein Upload, kein API-Schlüssel.</p>
+  </div>
+  <div class="panel group">
+   <span class="tag">02 · EINMALIGER ENGINE-TEST</span>
+   <h2>Taillenbereich festlegen</h2>
+   <p>Für diesen Techniktest tippst du vier Stellen im Foto an. So prüfen wir die Verformung, ohne dass eine fehlerhafte KI-Kontur das Ergebnis verfälscht.</p>
+   <div class="steps">
+    <div class="step now" data-step="0"><span class="number">1</span><span>Oberer Beginn der Taille (mittig)</span></div>
+    <div class="step" data-step="1"><span class="number">2</span><span>Linke Taillenkante auf schmalster Höhe</span></div>
+    <div class="step" data-step="2"><span class="number">3</span><span>Rechte Taillenkante auf derselben Höhe</span></div>
+    <div class="step" data-step="3"><span class="number">4</span><span>Unteres Ende der Taille (mittig)</span></div>
+   </div>
+   <div class="toolsrow"><button id="startCal" class="btn pink" disabled>4 Punkte setzen</button><button id="redo" class="btn" disabled>Neu setzen</button><button id="showGuide" class="btn active" disabled>Markierung an</button></div>
+   <p class="small">Die vier Punkte gelten zunächst nur für dieses Foto. Automatisches Übertragen auf neue Posen ist eine spätere Entwicklungsstufe.</p>
+  </div>
+  <div class="panel group">
+   <span class="tag">03 · ECHTER MORPHER</span>
+   <div class="formlabel"><label for="strength">Taillenbreite</label><output id="strengthValue">0 %</output></div>
+   <input type="range" id="strength" min="-30" max="30" step="1" value="0" disabled>
+   <div class="rangeends"><span>Schmaler</span><span>Original</span><span>Breiter</span></div>
+   <div class="toolsrow"><button id="reset" class="btn" disabled>Zurücksetzen</button><button id="save" class="btn pink" disabled>PNG speichern</button></div>
+   <div class="status" id="status"><strong>Bereit für das Testfoto</strong>Eine Bildveränderung wird erst nach vier gesetzten Punkten ermöglicht.</div>
+  </div>
+  <div class="panel group"><h2>Was dieser Test beweisen soll</h2><p>Eine echte, lokal berechnete kontinuierliche Verformung mit festen Bildrändern, ohne die bisherigen radialen Zoom-Linsen. Tätowierungen bleiben als Pixel erhalten und werden geometrisch mitbewegt.</p><div class="note"><b>Noch keine fertige Beauty-App:</b> Die Hintergrundstreifen direkt an der Taille werden derzeit gedehnt oder gestaucht, nicht intelligent rekonstruiert. Arme vor der Taille können weiterhin beeinflusst werden. Beides muss vor einem Produktiv-Einsatz gelöst werden.</div></div>
+ </section>
+</main>
+<div class="quick" id="quick"><button class="btn" id="closeZoom">Schließen</button><button class="btn" id="quickCompare">Original</button><button class="btn" id="qMinus">−</button><button class="btn" id="qPlus">＋</button><input id="quickStrength" aria-label="Taillenbreite in Großansicht" type="range" min="-30" max="30" step="1" value="0" disabled/><span id="quickValue" class="small">0 %</span></div>
+<p class="footer">Lokaler Bildverformungstest ohne Cloud-Anbindung und ohne Körperekennung. Die Bearbeitung erfolgt in WebGL2 auf deinem Gerät. Beim Safari-Neuladen sind Foto und Marker nicht dauerhaft gespeichert.</p>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ui={file:$('file'),imageMeta:$('imageMeta'),empty:$('empty'),frame:$('frame'),photo:$('photo'),guide:$('guide'),viewMsg:$('viewMsg'),compare:$('compareBtn'),zoom:$('zoomBtn'),start:$('startCal'),redo:$('redo'),show:$('showGuide'),strength:$('strength'),val:$('strengthValue'),reset:$('reset'),save:$('save'),status:$('status'),close:$('closeZoom'),quickCompare:$('quickCompare'),quickStrength:$('quickStrength'),quickValue:$('quickValue'),zoomIn:$('zoomIn'),zoomOut:$('zoomOut'),zoomPercent:$('zoomPercent')};
+let gl=null,shader=null,program=null,texture=null,vao=null,sourceCanvas=null,srcPixels=null,cpuMode=false,zoomScale=1,panX=0,panY=0,W=0,H=0,anchors=[],calibrating=false,showGuides=true,compare=false,loaded=false,url=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function status(title,message,kind=''){ui.status.className='status '+kind;ui.status.innerHTML='<strong></strong><span></span>';ui.status.querySelector('strong').textContent=title;ui.status.querySelector('span').textContent=message;}
+const vert=`#version 300 es
+precision highp float;
+const vec2 corners[6]=vec2[6](vec2(-1.,-1.),vec2(1.,-1.),vec2(-1.,1.),vec2(-1.,1.),vec2(1.,-1.),vec2(1.,1.));
+void main(){gl_Position=vec4(corners[gl_VertexID],0.,1.);}`;
+const frag=`#version 300 es
+precision highp float;
+uniform sampler2D u_photo;uniform vec2 u_size;uniform vec4 u_zone;uniform float u_amount;uniform bool u_compare;out vec4 outPixel;
+float mHermite(float x,float x0,float x1,float y0,float y1,float d0,float d1){
+ float lengthX=max(.00001,x1-x0);float t=clamp((x-x0)/lengthX,0.,1.);float t2=t*t;float t3=t2*t;
+ return (2.*t3-3.*t2+1.)*y0+(t3-2.*t2+t)*lengthX*d0+(-2.*t3+3.*t2)*y1+(t3-t2)*lengthX*d1;
+}
+float meanSlope(float a,float b){return 2.*a*b/max(.0001,a+b);}
+float mapX(float x,float yy){
+ if(u_compare||abs(u_amount)<.00001)return x;
+ float ytop=u_zone.x,ycenter=u_zone.y,ybottom=u_zone.z;
+ if(yy<=ytop||yy>=ybottom)return x;
+ float f=yy<ycenter ? (yy-ytop)/max(1.,ycenter-ytop) : (ybottom-yy)/max(1.,ybottom-ycenter);
+ f=clamp(f,0.,1.); f=f*f*(3.-2.*f);
+ float L=u_zone.w; // overwritten with actual left contour through uniform u_side
+ return x;
+}
+uniform vec2 u_sides;
+float warp(float x,float y){
+ if(u_compare||abs(u_amount)<0.00001||y<=u_zone.x||y>=u_zone.z)return x;
+ float t=(y<u_zone.y)?(y-u_zone.x)/max(1.,u_zone.y-u_zone.x):(u_zone.z-y)/max(1.,u_zone.z-u_zone.y);
+ t=clamp(t,0.,1.);float fade=t*t*(3.-2.*t);
+ float left=u_sides.x,right=u_sides.y,center=.5*(left+right),half=max(2.,(right-left)*.5);
+ float distance=half*max(.35,abs(u_amount)*.01*2.)+max(8.,u_size.x*.012);
+ float d=half*(-u_amount/100.)*fade;
+ // dst->src monotonic mesh with 5 control columns
+ float x0=left-distance,x1=left+d,x2=center,x3=right-d,x4=right+distance;
+ float y0=left-distance,y1=left,y2=center,y3=right,y4=right+distance;
+ if(x<=x0||x>=x4)return x;
+ float s0=(y1-y0)/max(.001,x1-x0),s1=(y2-y1)/max(.001,x2-x1),s2=(y3-y2)/max(.001,x3-x2),s3=(y4-y3)/max(.001,x4-x3);
+ float m1=meanSlope(s0,s1),m2=meanSlope(s1,s2),m3=meanSlope(s2,s3);
+ if(x<x1)return mHermite(x,x0,x1,y0,y1,1.,m1);
+ if(x<x2)return mHermite(x,x1,x2,y1,y2,m1,m2);
+ if(x<x3)return mHermite(x,x2,x3,y2,y3,m2,m3);
+ return mHermite(x,x3,x4,y3,y4,m3,1.);
+}
+void main(){float y=u_size.y-gl_FragCoord.y;float x=gl_FragCoord.x;float sx=clamp(warp(x,y),.5,u_size.x-.5);vec2 uv=vec2(sx/u_size.x,1.-y/u_size.y);outPixel=texture(u_photo,uv);}`;
+function compile(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+function initGL(){
+ gl=ui.photo.getContext('webgl2',{alpha:false,antialias:false,preserveDrawingBuffer:true,premultipliedAlpha:false});
+ if(!gl)throw new Error('WebGL2 ist auf diesem Gerät nicht verfügbar.');
+ program=gl.createProgram();const v=compile(gl.VERTEX_SHADER,vert),f=compile(gl.FRAGMENT_SHADER,frag);gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));gl.deleteShader(v);gl.deleteShader(f);
+ gl.useProgram(program);vao=gl.createVertexArray();gl.bindVertexArray(vao);texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.uniform1i(gl.getUniformLocation(program,'u_photo'),0);
+}
+function cpuRender(){
+ const ctx=ui.photo.getContext('2d',{alpha:false,willReadFrequently:true});
+ if(!srcPixels)return;
+ const amount=compare?0:Number(ui.strength.value),done=anchors.length===4;
+ if(!done||!amount){ctx.putImageData(srcPixels,0,0);return;}
+ const [top,leftPoint,rightPoint,bottom]=anchors;
+ const cy=(leftPoint.y+rightPoint.y)*.5,L=leftPoint.x,R=rightPoint.x,center=(L+R)*.5,half=(R-L)*.5;
+ const support=half*Math.max(.35,Math.abs(amount)*.02)+Math.max(8,W*.012);
+ const original=srcPixels.data,output=new Uint8ClampedArray(original);
+ const y0=Math.max(0,Math.floor(top.y)),y1=Math.min(H-1,Math.ceil(bottom.y));
+ const hermite=(x,x0,x1,z0,z1,m0,m1)=>{const len=Math.max(.00001,x1-x0),t=clamp((x-x0)/len,0,1),t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*z0+(t3-2*t2+t)*len*m0+(-2*t3+3*t2)*z1+(t3-t2)*len*m1;};
+ const harmonic=(a,b)=>2*a*b/Math.max(.0001,a+b);
+ for(let y=y0;y<=y1;y++){
+  if(y<=top.y||y>=bottom.y)continue;
+  let t=y<cy?(y-top.y)/Math.max(1,cy-top.y):(bottom.y-y)/Math.max(1,bottom.y-cy);t=clamp(t,0,1);const fade=t*t*(3-2*t);
+  const d=half*(-amount/100)*fade;
+  const xx=[L-support,L+d,center,R-d,R+support],zz=[L-support,L,center,R,R+support];
+  const s0=(zz[1]-zz[0])/Math.max(.001,xx[1]-xx[0]),s1=(zz[2]-zz[1])/Math.max(.001,xx[2]-xx[1]),s2=(zz[3]-zz[2])/Math.max(.001,xx[3]-xx[2]),s3=(zz[4]-zz[3])/Math.max(.001,xx[4]-xx[3]);
+  const mm=[1,harmonic(s0,s1),harmonic(s1,s2),harmonic(s2,s3),1];
+  for(let x=Math.max(0,Math.floor(xx[0]));x<=Math.min(W-1,Math.ceil(xx[4]));x++){
+   if(x<=xx[0]||x>=xx[4])continue;
+   const n=x<xx[1]?0:x<xx[2]?1:x<xx[3]?2:3;
+   const srcX=clamp(hermite(x,xx[n],xx[n+1],zz[n],zz[n+1],mm[n],mm[n+1]),0,W-1);
+   const ix=Math.floor(srcX),next=Math.min(W-1,ix+1),f=srcX-ix,p=(y*W+x)*4,q=(y*W+ix)*4,r=(y*W+next)*4;
+   output[p]=original[q]*(1-f)+original[r]*f;output[p+1]=original[q+1]*(1-f)+original[r+1]*f;output[p+2]=original[q+2]*(1-f)+original[r+2]*f;
+  }
+ }
+ ctx.putImageData(new ImageData(output,W,H),0,0);
+}
+function render(){if(!loaded)return;if(cpuMode){cpuRender();drawGuides();return;}if(!gl)return;gl.viewport(0,0,W,H);gl.useProgram(program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+ const a=anchors,done=a.length===4;const top=done?a[0].y:H*.35,cy=done?(a[1].y+a[2].y)/2:H*.44,bottom=done?a[3].y:H*.54,left=done?a[1].x:W*.32,right=done?a[2].x:W*.68;
+ gl.uniform2f(gl.getUniformLocation(program,'u_size'),W,H);
+ gl.uniform4f(gl.getUniformLocation(program,'u_zone'),top,cy,bottom,0);
+ gl.uniform2f(gl.getUniformLocation(program,'u_sides'),left,right);
+ gl.uniform1f(gl.getUniformLocation(program,'u_amount'),done?Number(ui.strength.value):0);
+ gl.uniform1i(gl.getUniformLocation(program,'u_compare'),compare?1:0);
+ gl.drawArrays(gl.TRIANGLES,0,6);drawGuides();
+}
+function drawGuides(){if(!loaded)return;const ctx=ui.guide.getContext('2d');ctx.clearRect(0,0,W,H);if(!showGuides&&!calibrating)return;
+ const base=Math.max(2,W/250);ctx.lineWidth=base;ctx.font=`bold ${Math.max(14,W/33)}px system-ui`;
+ const labs=['Oberer Beginn','Links','Rechts','Unteres Ende'];
+ anchors.forEach((p,i)=>{ctx.beginPath();ctx.fillStyle=i===1||i===2?'#ff1493':'#ffff33';ctx.strokeStyle='#161118';ctx.lineWidth=base*1.1;ctx.arc(p.x,p.y,base*4.4,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(String(i+1),p.x+base*5,p.y+5);});
+ if(anchors.length>=3){const left=anchors[1],right=anchors[2],cy=(left.y+right.y)/2;ctx.strokeStyle='rgba(255,255,51,.9)';ctx.setLineDash([base*4,base*3]);ctx.lineWidth=base;ctx.beginPath();ctx.moveTo(left.x,cy);ctx.lineTo(right.x,cy);ctx.stroke();ctx.setLineDash([]);}
+ if(anchors.length===4){ctx.strokeStyle='rgba(255,20,147,.75)';ctx.setLineDash([base*3,base*2]);for(const y of [anchors[0].y,anchors[3].y]){ctx.beginPath();ctx.moveTo(anchors[1].x,y);ctx.lineTo(anchors[2].x,y);ctx.stroke();}ctx.setLineDash([]);}
+}
+function setStrength(value){const s=clamp(Number(value)||0,-30,30);ui.strength.value=s;ui.quickStrength.value=s;ui.val.textContent=(s>0?'+':'')+s+' %';ui.quickValue.textContent=(s>0?'+':'')+s+' %';ui.save.disabled=!loaded||anchors.length!==4||s===0;
+ if(anchors.length===4){status(s===0?'Originalansicht':(s<0?'Taillenverengung aktiv':'Taillenverbreiterung aktiv'),s===0?'Mit dem Regler wird das Verformungsnetz in Echtzeit berechnet.':'Die lokale Gitternetz-Verformung wird auf die Bildpixel angewendet. Prüfe Kanten, Hintergrund und Tattoos.','ok');}render();}
+function stepUI(){for(const el of document.querySelectorAll('[data-step]')){const i=Number(el.dataset.step);el.className='step '+(i<anchors.length?'done':i===anchors.length&&calibrating?'now':'');}ui.start.textContent=calibrating?`Punkt ${anchors.length+1} von 4 antippen`:'4 Punkte setzen';ui.start.disabled=!loaded;ui.redo.disabled=!loaded;ui.show.disabled=!loaded;const ready=anchors.length===4;ui.strength.disabled=!ready;ui.quickStrength.disabled=!ready;ui.reset.disabled=!ready;ui.save.disabled=!ready||Number(ui.strength.value)===0;ui.frame.classList.toggle('calibrating',calibrating);}
+function startCalibration(){if(!loaded)return;setZoom(1);anchors=[];calibrating=true;compare=false;ui.strength.value=0;setStrength(0);stepUI();status('Kalibrierung läuft','Tippe im Bild zuerst auf den oberen Beginn des Taillenbereichs.','warn');ui.viewMsg.textContent='Jetzt die 4 Markierungen nacheinander antippen.';drawGuides();}
+ui.guide.addEventListener('pointerdown',e=>{if(!calibrating||!loaded)return;e.preventDefault();const r=ui.guide.getBoundingClientRect();const p={x:clamp((e.clientX-r.left)/r.width*W,0,W),y:clamp((e.clientY-r.top)/r.height*H,0,H)};
+ if(anchors.length===1){const top=anchors[0].y;if(p.y<=top+H*.018){status('Punkt zu hoch','Die schmalste Taillenstelle muss unterhalb des oberen Beginns liegen.','warn');return;}}
+ if(anchors.length===2){if(p.x<=anchors[1].x+W*.07||Math.abs(p.y-anchors[1].y)>H*.085){status('Bitte rechts auf derselben Höhe','Die rechte Taillenkante muss rechts der linken liegen und ungefähr auf derselben Höhe.','warn');return;}}
+ if(anchors.length===3&&p.y<Math.max(anchors[1].y,anchors[2].y)+H*.018){status('Punkt zu hoch','Das untere Ende muss unterhalb der schmalsten Taillenstelle liegen.','warn');return;}
+ anchors.push(p);if(anchors.length===4){const width=anchors[2].x-anchors[1].x;if(width<W*.07){anchors.pop();status('Zu kleine Taillenbreite','Bitte die Punkte weiter außen setzen.','warn');return;}
+ calibrating=false;status('Morph-Engine bereit','Ziehe den Taillenregler. Der Effekt wird sofort im Bild berechnet.','ok');ui.viewMsg.textContent='Bildgeometrie aktiv · Vergleich durch Gedrückthalten';}
+ stepUI();render();});
+ui.start.addEventListener('click',startCalibration);ui.redo.addEventListener('click',startCalibration);ui.show.addEventListener('click',()=>{showGuides=!showGuides;ui.show.textContent='Markierung '+(showGuides?'an':'aus');ui.show.classList.toggle('active',showGuides);drawGuides();});
+ui.strength.addEventListener('input',e=>setStrength(e.target.value));ui.quickStrength.addEventListener('input',e=>setStrength(e.target.value));ui.reset.addEventListener('click',()=>setStrength(0));
+function previewOriginal(on){if(!loaded)return;compare=on;ui.compare.classList.toggle('active',on);ui.quickCompare.classList.toggle('active',on);ui.compare.textContent=on?'Original sichtbar':'Original halten';render();}
+ui.compare.addEventListener('pointerdown',e=>{e.preventDefault();previewOriginal(true);});['pointerup','pointercancel','pointerleave'].forEach(ev=>ui.compare.addEventListener(ev,()=>previewOriginal(false)));
+ui.quickCompare.addEventListener('pointerdown',e=>{e.preventDefault();previewOriginal(true);});['pointerup','pointercancel','pointerleave'].forEach(ev=>ui.quickCompare.addEventListener(ev,()=>previewOriginal(false)));
+function setZoom(next){zoomScale=clamp(next,1,3.5);if(zoomScale===1){panX=0;panY=0;}ui.frame.style.transform=`translate(${panX}px,${panY}px) scale(${zoomScale})`;ui.zoomPercent.textContent=`${Math.round(zoomScale*100)}%`;}
+ui.zoomIn.addEventListener('click',()=>setZoom(zoomScale+.35));ui.zoomOut.addEventListener('click',()=>setZoom(zoomScale-.35));$('qPlus').addEventListener('click',()=>setZoom(zoomScale+.35));$('qMinus').addEventListener('click',()=>setZoom(zoomScale-.35));
+let moving=false,dragX=0,dragY=0,startPanX=0,startPanY=0;
+ui.frame.addEventListener('pointerdown',e=>{if(calibrating||zoomScale<=1)return;moving=true;dragX=e.clientX;dragY=e.clientY;startPanX=panX;startPanY=panY;ui.frame.setPointerCapture(e.pointerId);e.preventDefault();});
+ui.frame.addEventListener('pointermove',e=>{if(!moving)return;panX=startPanX+e.clientX-dragX;panY=startPanY+e.clientY-dragY;setZoom(zoomScale);});
+for(const ev of ['pointerup','pointercancel'])ui.frame.addEventListener(ev,()=>moving=false);
+function toggleZoom(force){const on=force??!document.body.classList.contains('zoomed');document.body.classList.toggle('zoomed',on);ui.zoom.textContent=on?'Schließen':'⤢ Großansicht';}
+ui.zoom.addEventListener('click',()=>toggleZoom());ui.close.addEventListener('click',()=>toggleZoom(false));
+ui.save.addEventListener('click',()=>{if(!loaded||anchors.length!==4||!Number(ui.strength.value))return;const was=compare;compare=false;render();ui.photo.toBlob(blob=>{compare=was;render();if(!blob){status('Export fehlgeschlagen','Safari konnte die PNG-Datei nicht erzeugen.','warn');return;}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='MLK_V3_Morph_Test.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);},'image/png');});
+ui.file.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;
+ try{if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{try{const scale=Math.min(1,2400/Math.max(img.naturalWidth,img.naturalHeight));W=Math.max(1,Math.round(img.naturalWidth*scale));H=Math.max(1,Math.round(img.naturalHeight*scale));sourceCanvas=document.createElement('canvas');sourceCanvas.width=W;sourceCanvas.height=H;sourceCanvas.getContext('2d',{alpha:false}).drawImage(img,0,0,W,H);ui.photo.width=ui.guide.width=W;ui.photo.height=ui.guide.height=H;ui.photo.style.aspectRatio=`${W}/${H}`;ui.guide.style.aspectRatio=`${W}/${H}`;ui.frame.style.aspectRatio=`${W}/${H}`;if(!gl&&!cpuMode){try{initGL();}catch(gpuError){cpuMode=true;gl=null;}}
+ if(cpuMode){srcPixels=sourceCanvas.getContext('2d',{alpha:false,willReadFrequently:true}).getImageData(0,0,W,H);}
+ else{gl.viewport(0,0,W,H);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sourceCanvas);}
+ anchors=[];loaded=true;calibrating=false;compare=false;ui.empty.classList.add('hidden');ui.frame.classList.remove('hidden');ui.zoom.disabled=false;ui.compare.disabled=false;ui.zoomIn.disabled=false;ui.zoomOut.disabled=false;setZoom(1);ui.imageMeta.textContent=`${W} × ${H} Pixel · ${cpuMode?"Canvas":"GPU"}`;ui.viewMsg.textContent='Zum Test 4 Punkte setzen';setStrength(0);stepUI();render();status('Foto geladen','Jetzt einmal „4 Punkte setzen“ wählen.','ok');}catch(ex){status('Fehler beim Öffnen',ex.message,'warn');}};img.onerror=()=>status('Bild konnte nicht geladen werden','Bitte eine andere Bilddatei versuchen.','warn');img.src=url;
+ }catch(ex){status('Fotoimport fehlgeschlagen',ex.message,'warn');}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')toggleZoom(false);});
+</script>
+</body></html>
